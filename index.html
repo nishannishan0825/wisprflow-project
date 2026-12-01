@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Eccharikkai · Voice scam checker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Hind+Madurai:wght@400;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="top">
+      <div class="wrap">
+        <div class="brand">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path
+              d="M24 3 6 10v13c0 11 8 19 18 22 10-3 18-11 18-22V10z"
+              fill="#e5391f"
+            />
+            <path
+              d="M24 14v14"
+              stroke="#fff"
+              stroke-width="4.5"
+              stroke-linecap="round"
+            />
+            <circle cx="24" cy="35" r="2.8" fill="#fff" /></svg
+          ><b>ECCHARIKKAI</b
+          ><span class="sp"></span
+          ><button id="lang" type="button" aria-label="Language: English">
+            <span aria-hidden="true">🌐</span> <span id="langName">EN</span>
+          </button>
+          <button id="big" aria-label="Larger text" data-i18n-aria="largerText">A+</button>
+        </div>
+        <h1 data-i18n="headline">Got a suspicious call? Just say what happened.</h1>
+        <p class="lead" data-i18n="lead">
+          Describe a suspicious call or message. Get a scam check in seconds.
+        </p>
+      </div>
+    </div>
+    <main>
+      <section class="card hero" id="start">
+        <p data-i18n="prompt">What happened?</p>
+        <div class="en" data-i18n="promptHelp">Describe the call or message in your own words.</div>
+        <button id="orb" aria-label="Speak" data-i18n-aria="speak">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#fff"
+            stroke-width="2"
+            stroke-linecap="round"
+          >
+            <rect x="9" y="3" width="6" height="12" rx="3" fill="#fff" />
+            <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
+          </svg>
+        </button>
+        <div class="en" id="lbl" data-i18n="tapSpeak">Tap and speak</div>
+        <div class="chips" id="chips"></div>
+        <div class="row">
+          <button class="pri" id="demo" data-i18n="runDemo">▶ Run guided demo</button>
+        </div>
+        <div class="row">
+          <button id="about" aria-expanded="false" aria-controls="aboutPanel" data-i18n="aboutButton">About / Learn More</button>
+          <button id="stopSpeak" type="button" data-i18n="stopSpeaking">Stop Speaking</button>
+        </div>
+        <div class="en" id="speechStatus" role="status" aria-live="polite" data-i18n="notSpeaking">Not speaking</div>
+        <section class="card hide" id="aboutPanel" aria-labelledby="aboutTitle">
+          <h2 id="aboutTitle" data-i18n="aboutTitle">About Eccharikkai</h2>
+          <div id="aboutContent"></div>
+        </section>
+        <div class="how">
+          <span><b>1</b><span data-i18n="stepSay">Say it</span></span><span
+            ><b>2</b><span data-i18n="stepVerdict">See the verdict</span></span
+          ><span><b>3</b><span data-i18n="stepCall">Call 1930</span></span>
+        </div>
+        <div class="note hide" id="hint"></div>
+        <details id="tp">
+          <summary data-i18n="noMic">No microphone? Type what happened</summary>
+          <div class="row">
+            <input id="typed" data-i18n-placeholder="typedPlaceholder" placeholder="They called claiming to be the police…" /><button
+              id="send"
+              style="flex: none"
+              data-i18n="check"
+            >
+              Check
+            </button>
+          </div>
+        </details>
+      </section>
+
+      <section class="card hide" id="heardc">
+        <div class="en" data-i18n="understood">I understood</div>
+        <div class="heard" id="heard"></div>
+        <div class="row hide" id="cf">
+          <button class="pri" id="yes" data-i18n="yes">Yes</button
+          ><button id="edit" data-i18n="edit">Edit</button>
+        </div>
+      </section>
+      <section class="card hide" id="askc">
+        <h2 data-i18n="askTitle">Did they ask for any of these?</h2>
+        <div class="en" data-i18n="askHelp">Choose everything they asked for.</div>
+        <div class="row" id="askb">
+          <button data-x="money" data-i18n="money">Money</button
+          ><button data-x="otp" data-i18n="otpPin">OTP / PIN</button
+          ><button data-x="remote" data-i18n="installApp">Install an app</button
+          ><button data-x="none" data-i18n="none">None</button>
+        </div>
+      </section>
+
+      <div id="out"></div>
+      <footer data-i18n="footer">
+        A screening aid, not a legal ruling. It runs in your browser: nothing
+        you say is stored or sent anywhere. Never share an OTP or PIN with
+        anyone.
+      </footer>
+    </main>
+    <div class="hide" id="bar">
+      <a class="btn call" href="tel:1930" data-i18n="callNow">📞 1930 · Call now</a>
+    </div>
+    <script src="rules.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
